@@ -1,8 +1,11 @@
 import os
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 from app.enums import Domain
+
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://host.docker.internal:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "deepseek-r1:8b")
 
 
 class DomainClassification(BaseModel):
@@ -11,9 +14,9 @@ class DomainClassification(BaseModel):
 
 
 def classify_domain(data: dict, prompt: str) -> Domain:
-    llm = ChatOpenAI(
-        model="gpt-4o-mini",
-        api_key=os.environ["OPENAI_API_KEY"],
+    llm = ChatOllama(
+        model=OLLAMA_MODEL,
+        base_url=OLLAMA_BASE_URL,
     )
 
     structured_llm = llm.with_structured_output(DomainClassification)

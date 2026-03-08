@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "receiver/api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "receiver/api/index.py"
+    }
+  ]
+}

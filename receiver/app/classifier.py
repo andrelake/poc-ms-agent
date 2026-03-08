@@ -19,7 +19,7 @@ def classify_domain(data: dict, prompt: str) -> Domain:
         base_url=OLLAMA_BASE_URL,
     )
 
-    structured_llm = llm.with_structured_output(DomainClassification)
+    structured_llm = llm.with_structured_output(DomainClassification, method="json_mode")
 
     system_prompt = """You are a domain classifier. Given a JSON payload and a user prompt,
 you must classify the request into exactly one of the following domains:
@@ -28,7 +28,14 @@ you must classify the request into exactly one of the following domains:
 - hr: employees, hiring, payroll, benefits, performance, onboarding
 
 Analyze both the JSON data structure and the user prompt to determine the most appropriate domain.
-Always return a valid domain and your reasoning."""
+
+You MUST respond with a valid JSON object and nothing else. No explanation outside the JSON.
+The JSON must have exactly these two fields:
+- "domain": one of "finance", "logistics", or "hr"
+- "reasoning": a brief explanation of why you chose that domain
+
+Example:
+{"domain": "finance", "reasoning": "The payload contains invoice and payment data."}"""
 
     template = ChatPromptTemplate.from_messages([
         ("system", system_prompt),

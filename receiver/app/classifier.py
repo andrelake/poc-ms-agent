@@ -35,7 +35,7 @@ The JSON must have exactly these two fields:
 - "reasoning": a brief explanation of why you chose that domain
 
 Example:
-{"domain": "finance", "reasoning": "The payload contains invoice and payment data."}"""
+{{"domain": "finance", "reasoning": "The payload contains invoice and payment data."}}"""
 
     template = ChatPromptTemplate.from_messages([
         ("system", system_prompt),
